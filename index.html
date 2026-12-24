@@ -56,10 +56,24 @@
           </div>
         </div>
         <div class="skill-group">
+          <div class="skill-group-label">Systems & Embedded</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Linux Kernel Module</span>
+            <span class="skill-tag">STM32</span>
+          </div>
+        </div>
+        <div class="skill-group">
           <div class="skill-group-label">Finance & Research</div>
           <div class="skill-tags">
             <span class="skill-tag">Equity Research</span>
             <span class="skill-tag">Industry Analysis</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Languages</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Mandarin (Native)</span>
+            <span class="skill-tag">English (TOEIC 700+)</span>
           </div>
         </div>
         <div class="skill-group">
@@ -82,6 +96,7 @@
         <div>
           <p>My name is Yu-Shan Liu. I am naturally curious about new things and enjoy learning, exploring, and taking on new challenges.</p>
           <p>I am currently pursuing a master’s degree in Electrical Engineering at NCKU, with a focus on machine learning and databases. In the future, I hope to pursue a career in AI, software, or firmware development. During my graduate studies, I have taken courses in ML, AI deployment and related fields, while gaining experience through practical projects.</p>
+          <p>To understand what happens beneath the services I deploy, I also build side projects closer to the system: improving the performance of an HTTP server inside the Linux kernel, and developing an STM32-based anti-loss device from wiring and firmware to its Android app.</p>
           <p>Beyond my academic studies, I am passionate about industry and equity research. My experience in the semiconductor industry gives me a practical perspective on industry trends, while my interest in investment has led me to explore trading and IPO research.</p>
           <p>Outside of learning and research, I enjoy staying active. I previously served as a leader in my university’s mountaineering club, where I participated in hiking activities and club operations. I also enjoy cycling and the sense of enjoyment and freedom that sports bring.</p>
         </div>
@@ -104,8 +119,8 @@
             <div class="role">Diffusion Equipment Engineer</div>
             <p class="desc">In my work experience, I was primarily responsible for equipment maintenance and management, including routine maintenance, equipment troubleshooting, and functionality improvement. I also participated in projects focused on production process optimization, equipment stability, and cost reduction, working with cross-functional teams to improve equipment performance and production efficiency.</p>
             <ul class="achievements">
-              <li><strong>Fab-Wide Equipment Performance Improvement Program</strong> — Improved the yield of a key product by 2%, generating approximately NT$10 million in annual cost savings, while maintaining monthly equipment utilization at 90% or above.</li>
-              <li><strong>Cost Down Program</strong> — Developed a quartz consumables recycling and cost optimization program, reducing monthly procurement expenses by approximately NT$300,000 (15%).</li>
+              <li><strong>Fab-Wide Equipment Performance Improvement Program</strong> — Optimized the equipment PM process and worked with the automation department to build a process monitoring system, enabling precise maintenance scheduling and less unplanned downtime. Improved the yield of a key product by 2%, saving approximately NT$10 million per year, with monthly equipment utilization at 90% or above.</li>
+              <li><strong>Cost Down Program</strong> — Established thickness standards and an inspection SOP for quartz consumables through repeated experiments and yield validation, replacing single-use disposal with thickness-based reuse. Reduced monthly procurement expenses by approximately NT$300,000 (15%).</li>
             </ul>
             <div class="expand-hint" aria-hidden="true">
               <span class="chev">⌄</span>
@@ -134,8 +149,8 @@
             <div class="role">M.S., Department of Electrical Engineering</div>
             <p class="desc">During my graduate studies, I focused primarily on machine learning and software development. I developed a strong understanding of the core principles behind deep learning algorithms and gained practical experience in model compression, performance optimization, and model deployment. In addition, driven by my strong interest in financial markets, I took courses in investment banking and investment strategies, where I learned about IPO analysis, corporate valuation, and financial markets.</p>
             <ul class="achievements">
-              <li><strong>NCKU AI Summit Program</strong> — Interdisciplinary research on solar panel materials with the Departments of Photonics and Engineering Science.</li>
-              <li><strong>Machine Learning-Based Metabolite Screening Platform</strong> — ML-based platform for metabolite screening in cancer research.</li>
+              <li><strong>NCKU AI Summit Program</strong> (2026.02 – Present) — Interdisciplinary research on solar panel materials with the Departments of Photonics and Engineering Science.</li>
+              <li><strong>Machine Learning-Based Metabolite Screening Platform</strong> (2025.12 – 2026.06) — ML-based platform for metabolite screening in cancer research.</li>
               <li><strong>UAV Semantic Segmentation Competition</strong> — Deep learning model for aerial image segmentation; ranked 4th among 69 teams.</li>
             </ul>
             <div class="expand-hint" aria-hidden="true">
@@ -143,7 +158,7 @@
               <span class="chev">⌄</span>
             </div>
           </div>
-          <span class="stack">2025.06 – Present</span>
+          <span class="stack">2025.09 – Present</span>
         </div>
 
         <div class="exp-item" tabindex="0" onclick="this.classList.toggle('is-open')">
@@ -155,7 +170,7 @@
             <div class="role">B.S., Aerospace Engineering</div>
             <p class="desc">During my undergraduate studies, I focused on aerospace engineering and took courses in electronics, control systems, and fluid mechanics. These experiences provided me with a solid engineering foundation and strengthened my problem-solving and analytical skills.</p>
             <ul class="achievements">
-              <li><strong>Solar Power Monitoring System for a Green-Energy UAV</strong>, Project — Developed a system to monitor and analyze UAV power consumption during flight, determining optimal switching between solar and battery power to improve energy efficiency.</li>
+              <li><strong>Solar Power Monitoring System for a Green-Energy UAV</strong>, Project (2020) — Built a power measurement system for a solar-powered UAV with Arduino and C++, measuring MPPT input/output voltage, current, and light intensity to analyze solar conversion efficiency.</li>
             </ul>
             <div class="expand-hint" aria-hidden="true">
               <span class="chev">⌄</span>
@@ -203,7 +218,7 @@
             <div class="role">Chief Guide & Records Officer</div>
             <ul class="achievements">
               <li>Led four trekking trips, overseeing pre-trip planning, team coordination, and emergency response.</li>
-              <li>Designed and delivered training in mountaineering skills, preparing junior members to lead trips independently.</li>
+              <li>Designed and delivered a guide training program in mountaineering skills, preparing junior members to lead trips independently.</li>
             </ul>
             <div class="expand-hint" aria-hidden="true">
               <span class="chev">⌄</span>
@@ -224,16 +239,49 @@
 
       <div class="project-filters" role="tablist" aria-label="Project category filter">
         <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems & Embedded</button>
         <button class="filter-btn" data-filter="ml" role="tab" aria-selected="false">Machine Learning & Software</button>
         <button class="filter-btn" data-filter="research" role="tab" aria-selected="false">Finance & Equity Research</button>
       </div>
 
       <div class="project-list">
 
+        <div class="project-item" data-category="systems">
+          <div>
+            <h3>kHTTPd — Linux Kernel HTTP Server Performance Improvement</h3>
+            <p class="desc">Analyzed and improved an HTTP server that runs inside the Linux kernel. Replaced the thread-per-connection model with CMWQ, used ftrace to locate the bottleneck, then added an RCU-protected response cache and scatter-gather I/O. In a 500,000-request stress test, total time dropped from 8.2 s to 2.6 s, about 3.1× the original throughput.</p>
+            <div class="project-links">
+              <span class="doc-link"
+                    onclick="openPdfModal('files/kHTTPd.pdf')"
+                    onmousemove="movePdfPreview(event, 'files/kHTTPd.pdf')"
+                    onmouseleave="hidePdfPreview()">
+                View Report →
+              </span>
+            </div>
+          </div>
+          <span class="stack">C · Linux Kernel Module</span>
+        </div>
+
+        <div class="project-item" data-category="systems">
+          <div>
+            <h3>Smart Anti-Loss Device</h3>
+            <p class="desc">An AirTag-like prototype built on STM32 with a BLE module and an accelerometer. It combines Bluetooth signal strength with motion detection to tell a forgotten item from a stolen one, and sounds a different alarm for each. Independently completed the wiring, interrupt-driven firmware, and Android app.</p>
+            <div class="project-links">
+              <span class="doc-link"
+                    onclick="openPdfModal('files/STM32_Anti-Loss_Device.pdf')"
+                    onmousemove="movePdfPreview(event, 'files/STM32_Anti-Loss_Device.pdf')"
+                    onmouseleave="hidePdfPreview()">
+                View Report →
+              </span>
+            </div>
+          </div>
+          <span class="stack">C · STM32 · Kotlin</span>
+        </div>
+
         <div class="project-item" data-category="ml">
           <div>
             <h3>DEM Screener — ML-Based Metabolite Screening Platform</h3>
-            <p class="desc">A web-based platform that applies machine learning (AUC, Feature Importance, Fold Change, and statistical significance testing) to screen large pools of unvalidated metabolite data, prioritizing candidate metabolites potentially associated with cancer and narrowing down the scope for downstream experimental validation.</p>
+            <p class="desc">A web-based platform that applies machine learning (AUC, Feature Importance, Fold Change, and statistical significance testing) to screen large pools of unvalidated metabolite data, prioritizing candidate metabolites potentially associated with cancer and narrowing down the scope for downstream experimental validation. It saves researchers weeks of screening time and reduces the cost of validating candidates one by one.</p>
             <div class="project-links">
               <a class="live-link" href="https://cosbi10.ee.ncku.edu.tw/DEM_screener/" target="_blank" rel="noopener noreferrer">
                 <span class="live-dot"></span> Open Website ↗
@@ -246,7 +294,7 @@
               </span>
             </div>
           </div>
-          <span class="stack">Python · Machine Learning</span>
+          <span class="stack">Python · scikit-learn · Django</span>
         </div>
 
         <div class="project-item" data-category="ml">
@@ -268,9 +316,9 @@
         <div class="project-item" data-category="ml">
           <div>
             <h3>NCKU AI Summit Program</h3>
-            <p class="desc">We are currently collecting data on various environmental and structural factors, including light exposure, molecular structure, humidity, and illuminance.</p>
+            <p class="desc">An interdisciplinary project with the Departments of Photonics and Engineering Science on solar panel materials such as perovskite and crystalline silicon. We aim to predict how materials with different molecular structures perform under specific environmental conditions, including sunlight, humidity, visibility, and temperature.</p>
           </div>
-          <span class="stack">Ongoing</span>
+          <span class="stack">Python · scikit-learn · Ongoing</span>
         </div>
         
         <div class="project-item" data-category="research">
