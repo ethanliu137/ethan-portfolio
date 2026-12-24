@@ -2,7 +2,6 @@
   'use strict';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $(id) { return document.getElementById(id); }
-  function goTo(id) { $(id).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
 
   /* ---------- Nav: mobile menu + current section ---------- */
   (function () {
@@ -39,99 +38,6 @@
       if (!queued) { queued = true; requestAnimationFrame(update); }
     }, { passive: true });
     update();
-  })();
-
-  /* ---------- Hero terminal ---------- */
-  (function () {
-    var out = $('termOut'), form = $('termForm'), input = $('termInput');
-    var bootLines = Array.prototype.map.call(out.children, function (el) { return el.textContent; });
-    var history = [], cursor = 0, bootTimer = null;
-
-    function print(text, cls) {
-      var line = document.createElement('div');
-      if (cls) line.className = cls;
-      line.textContent = text;
-      out.appendChild(line);
-      out.scrollTop = out.scrollHeight;
-      return line;
-    }
-
-    var commands = {
-      help: function () {
-        print('about      who I am');
-        print('projects   everything I have built');
-        print('khttpd     race the kernel HTTP server');
-        print('stm32      try the anti-loss device');
-        print('contact    how to reach me');
-        print('clear      clear the screen');
-      },
-      about: function () {
-        print('Master\'s student at NCKU EE. Former equipment engineer at Macronix.');
-        print('I like finding the bottleneck, in a fab or in a kernel.');
-        goTo('about');
-      },
-      projects: function () { print('Opening projects...'); goTo('projects'); },
-      khttpd: function () { print('Press Run to start the race.'); goTo('demo-khttpd'); },
-      stm32: function () { print('Drag the phone or the item.'); goTo('demo-stm32'); },
-      contact: function () { print('Email and GitHub are at the bottom.'); goTo('contact'); },
-      whoami: function () { print('guest'); },
-      ls: function () { print('about  projects  khttpd  stm32  contact'); },
-      clear: function () { out.textContent = ''; },
-      'rmmod yushan': function () { print('rmmod: ERROR: Module yushan is in use by: curiosity', 'is-warn'); }
-    };
-
-    function finishBoot() {
-      if (bootTimer === null) return;
-      clearTimeout(bootTimer);
-      bootTimer = null;
-      out.textContent = '';
-      bootLines.forEach(function (t, i) { print(t, i === 0 ? 'is-cmd' : ''); });
-    }
-
-    function run(raw) {
-      finishBoot();
-      var text = raw.trim().replace(/\s+/g, ' ');
-      if (!text) return;
-      print('$ ' + text, 'is-cmd');
-      history.push(text);
-      cursor = history.length;
-      var key = text.toLowerCase();
-      if (Object.prototype.hasOwnProperty.call(commands, key)) commands[key]();
-      else if (key.split(' ')[0] === 'sudo') print('guest is not in the sudoers file.', 'is-warn');
-      else print(text + ': command not found. Try help.', 'is-warn');
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      run(input.value);
-      input.value = '';
-    });
-    input.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
-      e.preventDefault();
-      cursor = Math.max(0, Math.min(history.length, cursor + (e.key === 'ArrowUp' ? -1 : 1)));
-      input.value = history[cursor] || '';
-    });
-    document.querySelectorAll('[data-cmd]').forEach(function (b) {
-      b.addEventListener('click', function () { run(b.getAttribute('data-cmd')); });
-    });
-
-    if (!reduceMotion) {
-      out.textContent = '';
-      var first = print('', 'is-cmd'), chars = 0, next = 1;
-      var step = function () {
-        if (chars < bootLines[0].length) {
-          first.textContent = bootLines[0].slice(0, ++chars);
-          bootTimer = setTimeout(step, 45);
-        } else if (next < bootLines.length) {
-          print(bootLines[next++]);
-          bootTimer = setTimeout(step, 260);
-        } else {
-          bootTimer = null;
-        }
-      };
-      bootTimer = setTimeout(step, 700);
-    }
   })();
 
   /* ---------- kHTTPd race: replays the htstress results in real time ---------- */
