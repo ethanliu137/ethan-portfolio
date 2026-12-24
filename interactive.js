@@ -88,28 +88,29 @@
     // [from, to, state] on a 0-100 timeline
     var runs = {
       plain: {
-        low: [[0, 10, 'run'], [10, 20, 'hold'], [20, 76, 'ready'], [76, 88, 'hold']],
+        low: [[0, 10, 'run'], [10, 20, 'hold'], [20, 76, 'ready'], [76, 86, 'hold'], [86, 94, 'ready'], [94, 100, 'run']],
         medium: [[20, 26, 'ready'], [26, 76, 'run']],
-        high: [[20, 26, 'run'], [26, 88, 'wait'], [88, 100, 'hold']],
+        high: [[20, 26, 'run'], [26, 86, 'wait'], [86, 94, 'hold']],
         steps: [
           [0, 'The low priority thread starts and takes the lock.'],
           [20, 'The medium and high threads arrive. High runs first and tries to take the lock.'],
           [26, 'High goes to sleep, waiting for the lock. Medium does not need the lock, so it takes the CPU.'],
           [40, 'Low cannot run, so it cannot release the lock. High is stuck behind medium. This is priority inversion.'],
           [76, 'The test ends and medium stops. Low can finally finish and release the lock.'],
-          [88, 'High gets the lock, but only after the test is over. Test failed.']
+          [86, 'High gets the lock, but only after the test is over. Test failed.']
         ]
       },
       pi: {
-        low: [[0, 10, 'run'], [10, 20, 'hold'], [20, 26, 'ready'], [26, 38, 'hold']],
-        medium: [[20, 50, 'ready'], [50, 100, 'run']],
+        low: [[0, 10, 'run'], [10, 20, 'hold'], [20, 26, 'ready'], [26, 38, 'hold'], [38, 84, 'ready'], [84, 100, 'run']],
+        medium: [[20, 50, 'ready'], [50, 84, 'run']],
         high: [[20, 26, 'run'], [26, 38, 'wait'], [38, 50, 'hold']],
         steps: [
           [0, 'The low priority thread starts and takes the lock.'],
           [20, 'The medium and high threads arrive. High runs first and tries to take the lock.'],
           [26, 'High calls FUTEX_LOCK_PI. The kernel lends its priority to low, so low runs ahead of medium.'],
           [38, 'Low releases the lock and drops back to its own priority. High gets the lock right away.'],
-          [50, 'High is done, and medium runs last. Test passed.']
+          [50, 'High is done, so medium runs next. Low still has work left, but it must wait its turn.'],
+          [84, 'Medium is done, and low finishes last at its own priority. Test passed.']
         ]
       }
     };
