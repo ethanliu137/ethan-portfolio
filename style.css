@@ -20,20 +20,20 @@
 }
 
 :root {
-  --bg: #E6E6E0;
-  --bg-panel: #DBDCD5;
+  --bg: #F5F5F2;
+  --bg-panel: #ECEDE8;
   --ink: #1B1F23;
-  --ink-soft: #52585F;
-  --line: #C6C8C0;
+  --ink-soft: #6B7178;
+  --line: #DADCD6;
   --teal: #1B1F23;
-  --mustard: #7E570F;
-  --ink-note: #4E545B;
-  --line-strong: #A9ACA3;
-  --track: #C3C5BD;
+  --mustard: #B8862E;
+  --ink-note: #5C6269;
+  --line-strong: #C3C6BE;
+  --track: #D9DBD4;
   --gray: #7C838A;
-  --safe: #266A43;
-  --warn: #7A520A;
-  --danger: #A63024;
+  --safe: #2E7D4F;
+  --warn: #93650F;
+  --danger: #B3372A;
   --font-display: 'Space Grotesk', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
   --font-serif: 'Playfair Display', serif;
   --font-body: 'eng_font', 'Inter', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
@@ -100,7 +100,7 @@ nav.topnav {
 nav.topnav {
   position: sticky;
   top: 0;
-  background: rgba(230, 230, 224, 0.9);
+  background: rgba(245, 245, 242, 0.9);
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--line);
   z-index: 10;
