@@ -52,7 +52,7 @@
     var button = $('raceRun'), result = $('raceResult'), frame = null, elapsedNow = 0, finished = false;
 
     function label() {
-      button.textContent = frame ? tr('Running…', '執行中…') : finished ? tr('Run again', '再跑一次') : tr('Run the race', '開始競速');
+      button.textContent = frame ? tr('Running…', '執行中…') : finished ? tr('Run again', '再跑一次') : tr('Run the race', '開始');
       result.textContent = finished ? tr('61,013 → 190,077 requests per second. About 3.1× the throughput.', '每秒 61,013 → 190,077 次請求，吞吐量約 3.1 倍。') : '';
     }
 
@@ -168,7 +168,7 @@
     }
 
     function label() {
-      play.textContent = frame ? tr('Pause', '暫停') : Number(slider.value) >= 100 ? tr('Play again', '再播一次') : tr('Play', '播放');
+      play.textContent = frame ? tr('Pause', '暫停') : Number(slider.value) >= 100 ? tr('Play again', '再跑一次') : tr('Play', '播放');
     }
 
     function stop() {

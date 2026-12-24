@@ -96,11 +96,11 @@
       </div>
       <div class="about-grid">
         <div>
-          <p data-i18n="about_1">My name is Yu-Shan Liu. I am naturally curious about new things and enjoy learning, exploring, and taking on new challenges.</p>
-          <p data-i18n="about_2">I am currently pursuing a master’s degree in Electrical Engineering at NCKU, with a focus on machine learning and databases. In the future, I hope to pursue a career in AI, software, or firmware development. During my graduate studies, I have taken courses in ML, AI deployment and related fields, while gaining experience through practical projects.</p>
-          <p data-i18n="about_3">To understand what happens beneath the services I deploy, I also build side projects closer to the system: improving the performance of an HTTP server inside the Linux kernel, and developing an STM32-based anti-loss device from wiring and firmware to its Android app.</p>
-          <p data-i18n="about_4">Beyond my academic studies, I am passionate about industry and equity research. My experience in the semiconductor industry gives me a practical perspective on industry trends, while my interest in investment has led me to explore trading and IPO research.</p>
-          <p data-i18n="about_5">Outside of learning and research, I enjoy staying active. I previously served as a leader in my university’s mountaineering club, where I participated in hiking activities and club operations. I also enjoy cycling and the sense of enjoyment and freedom that sports bring.</p>
+          <p data-i18n="about_1">Hi, I’m Yu-shan Liu, a master’s student in Electrical Engineering at NCKU, working on machine learning and databases.</p>
+          <p data-i18n="about_2">I like figuring out how things work. While deploying my own services, I got curious about what was happening underneath, so I kept digging: I improved an HTTP server inside the Linux kernel, built locks on top of futex, and made an anti-loss device with STM32, doing the wiring, firmware and Android app myself. Seeing my own code make hardware move is the most satisfying part.</p>
+          <p data-i18n="about_3">Before graduate school, I spent nearly two years as an equipment engineer in a semiconductor fab. It taught me to look at the industry from a practical angle and got me interested in industry and equity research. I still follow the market and IPOs.</p>
+          <p data-i18n="about_4">When I’m not coding, I like being outdoors. I was chief guide of my university’s mountaineering club and have climbed more than 30 of Taiwan’s 100 Peaks. I also enjoy cycling and the sense of freedom it brings.</p>
+          <p data-i18n="about_5">This site is a record of my projects, research and experience.</p>
         </div>
       </div>
     </section>
@@ -119,10 +119,11 @@
           <div>
             <h3 data-i18n="mxic">Macronix</h3>
             <div class="role" data-i18n="mxic_role">Diffusion Equipment Engineer</div>
-            <p class="desc" data-i18n="mxic_desc">In my work experience, I was primarily responsible for equipment maintenance and management, including routine maintenance, equipment troubleshooting, and functionality improvement. I also participated in projects focused on production process optimization, equipment stability, and cost reduction, working with cross-functional teams to improve equipment performance and production efficiency.</p>
+            <p class="desc" data-i18n="mxic_desc">Responsible for routine maintenance, troubleshooting and functional improvement of diffusion equipment, and led or took part in projects on equipment stability and cost optimization.</p>
             <ul class="achievements">
               <li data-i18n="mxic_1"><strong>Fab-Wide Equipment Performance Improvement Program</strong> — Optimized the equipment PM process and worked with the automation department to build a process monitoring system, enabling precise maintenance scheduling and less unplanned downtime. Improved the yield of a key product by 2%, saving approximately NT$10 million per year, with monthly equipment utilization at 90% or above.</li>
               <li data-i18n="mxic_2"><strong>Cost Down Program</strong> — Established thickness standards and an inspection SOP for quartz consumables through repeated experiments and yield validation, replacing single-use disposal with thickness-based reuse. Reduced monthly procurement expenses by approximately NT$300,000 (15%).</li>
+              <li data-i18n="mxic_3"><strong>Data Processing</strong> — Wrote my own programs to process large volumes of experimental data from these projects and speed up the analysis.</li>
             </ul>
             <div class="expand-hint" aria-hidden="true">
               <span class="chev">⌄</span>
@@ -327,19 +328,19 @@
               <button type="button" class="demo-btn" id="simB1" disabled data-i18n="sim_b1">Press B1</button>
               <button type="button" class="demo-btn" id="simReset" data-i18n="sim_reset">Reset</button>
             </div>
-            <p class="demo-note" data-i18n="sim_note">Uses the mode rules and thresholds from my firmware. The signal is simulated and runs at 2× speed.</p>
+            <p class="demo-note" data-i18n="sim_note">Uses the mode rules and thresholds from my firmware. The signal is simulated.</p>
           </div>
         </div>
 
         <div class="project-item has-demo" data-category="systems">
           <div>
             <h3 data-i18n="futex">futex_lab — Mutex, Condition Variable and PI Mutex</h3>
-            <p class="desc" data-i18n="futex_desc">A practice project that builds synchronization primitives directly on Linux futex and C11 atomics. The mutex spins briefly and only enters the kernel when it has to wait, and the PI mutex uses priority inheritance to avoid priority inversion. Written with a collaborator, following jserv's concurrency course material.</p>
+            <p class="desc" data-i18n="futex_desc">A practice project that builds synchronization primitives directly on Linux futex and C11 atomics. The mutex spins briefly and only enters the kernel when it has to wait, and the PI mutex uses priority inheritance to avoid priority inversion. Based on jserv's concurrency course material.</p>
             <div class="project-links">
               <a class="doc-link" href="https://github.com/ethanliu137/futex_lab" target="_blank" rel="noopener noreferrer" data-i18n="view_code">View Code →</a>
             </div>
           </div>
-          <span class="stack">C · Linux futex · C11 atomics</span>
+          <span class="stack">C · Linux futex</span>
           <div class="demo" id="demo-futex">
             <div class="demo-head">
               <h4 data-i18n="fx_title">Three threads, one CPU, one lock</h4>
