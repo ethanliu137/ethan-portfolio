@@ -88,7 +88,7 @@
     sim_steal: '偷走物品',
     sim_b1: '按下 B1',
     sim_reset: '重設',
-    sim_note: '使用我韌體裡的模式規則與門檻。訊號為模擬值。',
+    sim_note: '依我所設計的模式規則與門檻。',
     futex: 'futex_lab：Mutex、Condition Variable 與 PI Mutex',
     futex_desc: '直接以 Linux futex 與 C11 atomics 實作同步機制的練習專案。Mutex 會先短暫自旋，需要等待時才進入 kernel；PI mutex 則以優先權繼承避免優先權反轉。參考 jserv 老師的並行程式設計教材。',
     fx_title: '三個執行緒、一顆 CPU、一把鎖',
