@@ -2,6 +2,8 @@
   'use strict';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $(id) { return document.getElementById(id); }
+  function tr(en, zh) { return window.siteLang === 'zh' ? zh : en; }
+  function onLang(fn) { document.addEventListener('langchange', fn); }
 
   /* ---------- Nav: mobile menu + current section ---------- */
   (function () {
@@ -47,37 +49,49 @@
       { el: $('laneBefore'), seconds: 8.195 },
       { el: $('laneAfter'), seconds: 2.631 }
     ];
-    var button = $('raceRun'), result = $('raceResult'), frame = null;
+    var button = $('raceRun'), result = $('raceResult'), frame = null, elapsedNow = 0, finished = false;
+
+    function label() {
+      button.textContent = frame ? tr('Running…', '執行中…') : finished ? tr('Run again', '再跑一次') : tr('Run the race', '開始競速');
+      result.textContent = finished ? tr('61,013 → 190,077 requests per second. About 3.1× the throughput.', '每秒 61,013 → 190,077 次請求，吞吐量約 3.1 倍。') : '';
+    }
 
     function draw(lane, elapsed) {
       var t = Math.min(elapsed, lane.seconds), p = t / lane.seconds;
       lane.el.querySelector('.lane-fill').style.transform = 'scaleX(' + p + ')';
-      lane.el.querySelector('.lane-count').textContent = Math.round(TOTAL * p).toLocaleString('en-US') + ' requests';
-      lane.el.querySelector('.lane-time').textContent = t.toFixed(2) + ' s';
+      lane.el.querySelector('.lane-count').textContent = Math.round(TOTAL * p).toLocaleString('en-US') + tr(' requests', ' 次請求');
+      lane.el.querySelector('.lane-time').textContent = t.toFixed(2) + tr(' s', ' 秒');
       lane.el.classList.toggle('is-done', p === 1);
       return p === 1;
     }
     function finish() {
       frame = null;
       button.disabled = false;
-      button.textContent = 'Run again';
-      result.textContent = '61,013 → 190,077 requests per second. About 3.1× the throughput.';
+      finished = true;
+      label();
     }
     button.addEventListener('click', function () {
       if (frame) return;
-      if (reduceMotion) { lanes.forEach(function (l) { draw(l, l.seconds); }); finish(); return; }
+      if (reduceMotion) { lanes.forEach(function (l) { draw(l, l.seconds); }); elapsedNow = 10; finish(); return; }
       button.disabled = true;
-      button.textContent = 'Running…';
-      result.textContent = '';
+      finished = false;
       var start = performance.now();
       var tick = function (now) {
-        var elapsed = Math.max(0, now - start) / 1000;
-        var done = lanes.map(function (l) { return draw(l, elapsed); });
+        elapsedNow = Math.max(0, now - start) / 1000;
+        var done = lanes.map(function (l) { return draw(l, elapsedNow); });
         if (done.every(Boolean)) finish();
         else frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
+      label();
     });
+
+    function show() {
+      lanes.forEach(function (l) { draw(l, elapsedNow); });
+      label();
+    }
+    onLang(show);
+    show();
   })();
 
   /* ---------- futex_lab: priority inversion, with and without inheritance ---------- */
@@ -92,12 +106,18 @@
         medium: [[20, 26, 'ready'], [26, 76, 'run']],
         high: [[20, 26, 'run'], [26, 86, 'wait'], [86, 94, 'hold']],
         steps: [
-          [0, 'The low priority thread starts and takes the lock.'],
-          [20, 'The medium and high threads arrive. High runs first and tries to take the lock.'],
-          [26, 'High goes to sleep, waiting for the lock. Medium does not need the lock, so it takes the CPU.'],
-          [40, 'Low cannot run, so it cannot release the lock. High is stuck behind medium. This is priority inversion.'],
-          [76, 'The test ends and medium stops. Low can finally finish and release the lock.'],
-          [86, 'High gets the lock, but only after the test is over. Test failed.']
+          [0, 'The low priority thread starts and takes the lock.',
+            '低優先權執行緒開始執行，拿到鎖。'],
+          [20, 'The medium and high threads arrive. High runs first and tries to take the lock.',
+            '中、高優先權執行緒出現。高優先權先執行，並嘗試拿鎖。'],
+          [26, 'High goes to sleep, waiting for the lock. Medium does not need the lock, so it takes the CPU.',
+            '高優先權睡著等鎖。中優先權不需要鎖，直接占用 CPU。'],
+          [40, 'Low cannot run, so it cannot release the lock. High is stuck behind medium. This is priority inversion.',
+            '低優先權輪不到執行，也就無法放鎖，高優先權因此被中優先權卡住。這就是優先權反轉。'],
+          [76, 'The test ends and medium stops. Low can finally finish and release the lock.',
+            '測試時間結束，中優先權停止。低優先權終於能做完並放鎖。'],
+          [86, 'High gets the lock, but only after the test is over. Test failed.',
+            '高優先權拿到鎖，但測試時間已經結束。測試失敗。']
         ]
       },
       pi: {
@@ -105,22 +125,28 @@
         medium: [[20, 50, 'ready'], [50, 84, 'run']],
         high: [[20, 26, 'run'], [26, 38, 'wait'], [38, 50, 'hold']],
         steps: [
-          [0, 'The low priority thread starts and takes the lock.'],
-          [20, 'The medium and high threads arrive. High runs first and tries to take the lock.'],
-          [26, 'High calls FUTEX_LOCK_PI. The kernel lends its priority to low, so low runs ahead of medium.'],
-          [38, 'Low releases the lock and drops back to its own priority. High gets the lock right away.'],
-          [50, 'High is done, so medium runs next. Low still has work left, but it must wait its turn.'],
-          [84, 'Medium is done, and low finishes last at its own priority. Test passed.']
+          [0, 'The low priority thread starts and takes the lock.',
+            '低優先權執行緒開始執行，拿到鎖。'],
+          [20, 'The medium and high threads arrive. High runs first and tries to take the lock.',
+            '中、高優先權執行緒出現。高優先權先執行，並嘗試拿鎖。'],
+          [26, 'High calls FUTEX_LOCK_PI. The kernel lends its priority to low, so low runs ahead of medium.',
+            '高優先權呼叫 FUTEX_LOCK_PI。核心把它的優先權借給低優先權，讓低優先權排在中優先權前面執行。'],
+          [38, 'Low releases the lock and drops back to its own priority. High gets the lock right away.',
+            '低優先權放鎖，並降回原本的優先權。高優先權立刻拿到鎖。'],
+          [50, 'High is done, so medium runs next. Low still has work left, but it must wait its turn.',
+            '高優先權做完，接著換中優先權。低優先權還有工作，但要排隊等。'],
+          [84, 'Medium is done, and low finishes last at its own priority. Test passed.',
+            '中優先權做完，低優先權以原本的優先權最後收尾。測試通過。']
         ]
       }
     };
 
     function draw() {
-      var now = Number(slider.value), run = runs[lock], current = run.steps[0][1];
+      var now = Number(slider.value), run = runs[lock], current = '';
       root.querySelectorAll('.fx-track').forEach(function (track) {
         track.style.clipPath = 'inset(0 ' + (100 - now) + '% 0 0)';
       });
-      run.steps.forEach(function (s) { if (now >= s[0]) current = s[1]; });
+      run.steps.forEach(function (s) { if (now >= s[0]) current = tr(s[1], s[2]); });
       if ($('fxText').textContent !== current) $('fxText').textContent = current;
       slider.setAttribute('aria-valuetext', current);
     }
@@ -141,23 +167,27 @@
       });
     }
 
+    function label() {
+      play.textContent = frame ? tr('Pause', '暫停') : Number(slider.value) >= 100 ? tr('Play again', '再播一次') : tr('Play', '播放');
+    }
+
     function stop() {
       if (frame) cancelAnimationFrame(frame);
       frame = null;
-      play.textContent = Number(slider.value) >= 100 ? 'Play again' : 'Play';
+      label();
     }
 
     function start() {
       if (Number(slider.value) >= 100) slider.value = 0;
       if (reduceMotion) { slider.value = 100; draw(); stop(); return; }
       var from = Number(slider.value), begin = performance.now();
-      play.textContent = 'Pause';
       frame = requestAnimationFrame(function tick(now) {
         slider.value = Math.min(100, from + Math.max(0, now - begin) / PLAY_MS * 100);
         draw();
         if (Number(slider.value) >= 100) stop();
         else frame = requestAnimationFrame(tick);
       });
+      label();
     }
 
     play.addEventListener('click', function () { if (frame) stop(); else start(); });
@@ -173,8 +203,10 @@
       });
     });
 
+    onLang(function () { draw(); label(); });
     build();
     draw();
+    label();
   })();
 
   /* ---------- Anti-loss device: same rules as the firmware, simulated signal ----------
@@ -188,9 +220,9 @@
     var soundOn = false, audio = null, visible = false;
 
     var text = {
-      NORMAL: 'You and your item are together. The buzzer is off.',
-      FORGOT: 'You left without it. The buzzer beeps, slower as the signal weakens.',
-      STOLEN: 'It is moving away without you. The alarm stays on until B1 is pressed.'
+      NORMAL: ['You and your item are together. The buzzer is off.', '你和物品在一起，蜂鳴器關閉。'],
+      FORGOT: ['You left without it. The buzzer beeps, slower as the signal weakens.', '你離開時忘了帶走它。蜂鳴器間歇鳴叫，訊號越弱間隔越長。'],
+      STOLEN: ['It is moving away without you. The alarm stays on until B1 is pressed.', '物品正被帶離你身邊。警報會持續，直到按下 B1。']
     };
 
     function distance() { return Math.max(0.5, Math.abs(pos.phone - pos.tag)); }
@@ -209,7 +241,7 @@
       Object.keys(handles).forEach(function (k) {
         handles[k].style.left = 'calc(24px + (100% - 48px) * ' + (pos[k] / RANGE) + ')';
         handles[k].setAttribute('aria-valuenow', pos[k].toFixed(0));
-        handles[k].setAttribute('aria-valuetext', pos[k].toFixed(0) + ' metres');
+        handles[k].setAttribute('aria-valuetext', pos[k].toFixed(0) + tr(' metres', ' 公尺'));
       });
       var w = field.clientWidth - 48;
       line.setAttribute('x1', 24 + w * pos.phone / RANGE);
@@ -231,12 +263,13 @@
     function render() {
       root.setAttribute('data-mode', mode);
       root.classList.toggle('is-offline', !connected);
-      if ($('simMode').textContent !== mode) {
-        $('simMode').textContent = mode;
-        $('simText').textContent = text[mode];
+      var name = tr(mode, { NORMAL: '正常', FORGOT: '遺忘', STOLEN: '被偷' }[mode]);
+      if ($('simMode').textContent !== name) {
+        $('simMode').textContent = name;
+        $('simText').textContent = tr(text[mode][0], text[mode][1]);
       }
-      $('simRssi').textContent = connected ? Math.round(average()) + ' dBm' : 'Disconnected';
-      $('simMotion').textContent = moving() ? 'Moving' : 'Still';
+      $('simRssi').textContent = connected ? Math.round(average()) + ' dBm' : tr('Disconnected', '已斷線');
+      $('simMotion').textContent = moving() ? tr('Moving', '移動中') : tr('Still', '靜止');
       $('simB1').disabled = mode !== 'STOLEN';
     }
 
@@ -313,11 +346,16 @@
     $('simSound').addEventListener('click', function () {
       soundOn = !soundOn;
       this.setAttribute('aria-pressed', String(soundOn));
-      this.textContent = soundOn ? 'Sound on' : 'Sound off';
+      soundLabel();
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (soundOn && Ctx) { audio = audio || new Ctx(); audio.resume(); }
     });
 
+    function soundLabel() {
+      $('simSound').textContent = soundOn ? tr('Sound on', '聲音開') : tr('Sound off', '聲音關');
+    }
+    onLang(function () { place(); render(); soundLabel(); });
+    soundLabel();
     reset();
     window.addEventListener('resize', place);
     // The project filter hides this item; redraw when it comes back into view.

@@ -14,14 +14,15 @@
 <nav class="topnav">
   <div class="wrap">
     <div class="mark">YU-SHAN</div>
-    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu">Menu</button>
+    <button class="lang-toggle" id="langToggle" type="button" lang="zh-Hant" aria-label="切換到中文">中文</button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" data-i18n="nav_menu">Menu</button>
     <ul id="navMenu">
-      <li><a href="#about">About Me</a></li>
-      <li><a href="#experience">Work Experience</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#activities">Activities</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#about" data-i18n="nav_about">About Me</a></li>
+      <li><a href="#experience" data-i18n="nav_experience">Work Experience</a></li>
+      <li><a href="#education" data-i18n="nav_education">Education</a></li>
+      <li><a href="#activities" data-i18n="nav_activities">Activities</a></li>
+      <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
     </ul>
   </div>
 </nav>
@@ -35,14 +36,14 @@
           <img src="pic/profile_pic.webp" width="600" height="750" alt="Liu, Yu-shan headshot">
         </div>
         <div>
-          <div class="eyebrow">NCKU · Graduate Student</div>
-          <h1>Liu, <span class="accent">Yu-shan</span></h1>
+          <div class="eyebrow" data-i18n="eyebrow">NCKU · Graduate Student</div>
+          <h1 data-i18n="name">Liu, <span class="accent">Yu-shan</span></h1>
         </div>
       </div>
 
       <div class="skill-groups">
         <div class="skill-group">
-          <div class="skill-group-label">Programming</div>
+          <div class="skill-group-label" data-i18n="skill_programming">Programming</div>
           <div class="skill-tags">
             <span class="skill-tag">Python</span>
             <span class="skill-tag">C++</span>
@@ -50,39 +51,39 @@
           </div>
         </div>
         <div class="skill-group">
-          <div class="skill-group-label">ML & Data</div>
+          <div class="skill-group-label" data-i18n="skill_ml">ML & Data</div>
           <div class="skill-tags">
             <span class="skill-tag">PyTorch</span>
             <span class="skill-tag">scikit-learn</span>
           </div>
         </div>
         <div class="skill-group">
-          <div class="skill-group-label">Systems & Embedded</div>
+          <div class="skill-group-label" data-i18n="skill_systems">Systems & Embedded</div>
           <div class="skill-tags">
-            <span class="skill-tag">Linux Kernel Module</span>
+            <span class="skill-tag" data-i18n="tag_kernel">Linux Kernel Module</span>
             <span class="skill-tag">STM32</span>
           </div>
         </div>
         <div class="skill-group">
-          <div class="skill-group-label">Finance & Research</div>
+          <div class="skill-group-label" data-i18n="skill_finance">Finance & Research</div>
           <div class="skill-tags">
-            <span class="skill-tag">Equity Research</span>
-            <span class="skill-tag">Industry Analysis</span>
+            <span class="skill-tag" data-i18n="tag_equity">Equity Research</span>
+            <span class="skill-tag" data-i18n="tag_industry">Industry Analysis</span>
           </div>
         </div>
         <div class="skill-group">
-          <div class="skill-group-label">Languages</div>
+          <div class="skill-group-label" data-i18n="skill_languages">Languages</div>
           <div class="skill-tags">
-            <span class="skill-tag">Mandarin (Native)</span>
-            <span class="skill-tag">English (TOEIC 700+)</span>
+            <span class="skill-tag" data-i18n="tag_mandarin">Mandarin (Native)</span>
+            <span class="skill-tag" data-i18n="tag_english">English (TOEIC 700+)</span>
           </div>
         </div>
         <div class="skill-group">
-          <div class="skill-group-label">Interests</div>
+          <div class="skill-group-label" data-i18n="skill_interests">Interests</div>
           <div class="skill-tags">
-            <span class="skill-tag">Hiking</span>
-            <span class="skill-tag">Cycling</span>
-            <span class="skill-tag">Traveling</span>
+            <span class="skill-tag" data-i18n="tag_hiking">Hiking</span>
+            <span class="skill-tag" data-i18n="tag_cycling">Cycling</span>
+            <span class="skill-tag" data-i18n="tag_traveling">Traveling</span>
           </div>
         </div>
       </div>
@@ -91,15 +92,15 @@
     <section id="about">
       <div class="section-head">
         <span class="tag">01</span>
-        <h2>About Me</h2>
+        <h2 data-i18n="about">About Me</h2>
       </div>
       <div class="about-grid">
         <div>
-          <p>My name is Yu-Shan Liu. I am naturally curious about new things and enjoy learning, exploring, and taking on new challenges.</p>
-          <p>I am currently pursuing a master’s degree in Electrical Engineering at NCKU, with a focus on machine learning and databases. In the future, I hope to pursue a career in AI, software, or firmware development. During my graduate studies, I have taken courses in ML, AI deployment and related fields, while gaining experience through practical projects.</p>
-          <p>To understand what happens beneath the services I deploy, I also build side projects closer to the system: improving the performance of an HTTP server inside the Linux kernel, and developing an STM32-based anti-loss device from wiring and firmware to its Android app.</p>
-          <p>Beyond my academic studies, I am passionate about industry and equity research. My experience in the semiconductor industry gives me a practical perspective on industry trends, while my interest in investment has led me to explore trading and IPO research.</p>
-          <p>Outside of learning and research, I enjoy staying active. I previously served as a leader in my university’s mountaineering club, where I participated in hiking activities and club operations. I also enjoy cycling and the sense of enjoyment and freedom that sports bring.</p>
+          <p data-i18n="about_1">My name is Yu-Shan Liu. I am naturally curious about new things and enjoy learning, exploring, and taking on new challenges.</p>
+          <p data-i18n="about_2">I am currently pursuing a master’s degree in Electrical Engineering at NCKU, with a focus on machine learning and databases. In the future, I hope to pursue a career in AI, software, or firmware development. During my graduate studies, I have taken courses in ML, AI deployment and related fields, while gaining experience through practical projects.</p>
+          <p data-i18n="about_3">To understand what happens beneath the services I deploy, I also build side projects closer to the system: improving the performance of an HTTP server inside the Linux kernel, and developing an STM32-based anti-loss device from wiring and firmware to its Android app.</p>
+          <p data-i18n="about_4">Beyond my academic studies, I am passionate about industry and equity research. My experience in the semiconductor industry gives me a practical perspective on industry trends, while my interest in investment has led me to explore trading and IPO research.</p>
+          <p data-i18n="about_5">Outside of learning and research, I enjoy staying active. I previously served as a leader in my university’s mountaineering club, where I participated in hiking activities and club operations. I also enjoy cycling and the sense of enjoyment and freedom that sports bring.</p>
         </div>
       </div>
     </section>
@@ -107,7 +108,7 @@
     <section id="experience">
       <div class="section-head">
         <span class="tag">02</span>
-        <h2>Work Experience</h2>
+        <h2 data-i18n="experience">Work Experience</h2>
       </div>
       <div class="project-list">
 
@@ -116,12 +117,12 @@
             <img src="pic/mxic_logo.webp" alt="Macronix logo">
           </div>
           <div>
-            <h3>Macronix</h3>
-            <div class="role">Diffusion Equipment Engineer</div>
-            <p class="desc">In my work experience, I was primarily responsible for equipment maintenance and management, including routine maintenance, equipment troubleshooting, and functionality improvement. I also participated in projects focused on production process optimization, equipment stability, and cost reduction, working with cross-functional teams to improve equipment performance and production efficiency.</p>
+            <h3 data-i18n="mxic">Macronix</h3>
+            <div class="role" data-i18n="mxic_role">Diffusion Equipment Engineer</div>
+            <p class="desc" data-i18n="mxic_desc">In my work experience, I was primarily responsible for equipment maintenance and management, including routine maintenance, equipment troubleshooting, and functionality improvement. I also participated in projects focused on production process optimization, equipment stability, and cost reduction, working with cross-functional teams to improve equipment performance and production efficiency.</p>
             <ul class="achievements">
-              <li><strong>Fab-Wide Equipment Performance Improvement Program</strong> — Optimized the equipment PM process and worked with the automation department to build a process monitoring system, enabling precise maintenance scheduling and less unplanned downtime. Improved the yield of a key product by 2%, saving approximately NT$10 million per year, with monthly equipment utilization at 90% or above.</li>
-              <li><strong>Cost Down Program</strong> — Established thickness standards and an inspection SOP for quartz consumables through repeated experiments and yield validation, replacing single-use disposal with thickness-based reuse. Reduced monthly procurement expenses by approximately NT$300,000 (15%).</li>
+              <li data-i18n="mxic_1"><strong>Fab-Wide Equipment Performance Improvement Program</strong> — Optimized the equipment PM process and worked with the automation department to build a process monitoring system, enabling precise maintenance scheduling and less unplanned downtime. Improved the yield of a key product by 2%, saving approximately NT$10 million per year, with monthly equipment utilization at 90% or above.</li>
+              <li data-i18n="mxic_2"><strong>Cost Down Program</strong> — Established thickness standards and an inspection SOP for quartz consumables through repeated experiments and yield validation, replacing single-use disposal with thickness-based reuse. Reduced monthly procurement expenses by approximately NT$300,000 (15%).</li>
             </ul>
             <div class="expand-hint" aria-hidden="true">
               <span class="chev">⌄</span>
@@ -137,7 +138,7 @@
     <section id="education">
       <div class="section-head">
         <span class="tag">03</span>
-        <h2>Education</h2>
+        <h2 data-i18n="education">Education</h2>
       </div>
       <div class="project-list">
 
@@ -146,20 +147,20 @@
             <img src="pic/ncku.webp" alt="NCKU logo">
           </div>
           <div>
-            <h3>National Cheng Kung University, NCKU</h3>
-            <div class="role">M.S., Department of Electrical Engineering</div>
-            <p class="desc">During my graduate studies, I focused primarily on machine learning and software development. I developed a strong understanding of the core principles behind deep learning algorithms and gained practical experience in model compression, performance optimization, and model deployment. In addition, driven by my strong interest in financial markets, I took courses in investment banking and investment strategies, where I learned about IPO analysis, corporate valuation, and financial markets.</p>
+            <h3 data-i18n="ncku">National Cheng Kung University, NCKU</h3>
+            <div class="role" data-i18n="ncku_role">M.S., Department of Electrical Engineering</div>
+            <p class="desc" data-i18n="ncku_desc">During my graduate studies, I focused primarily on machine learning and software development. I developed a strong understanding of the core principles behind deep learning algorithms and gained practical experience in model compression, performance optimization, and model deployment. In addition, driven by my strong interest in financial markets, I took courses in investment banking and investment strategies, where I learned about IPO analysis, corporate valuation, and financial markets.</p>
             <ul class="achievements">
-              <li><strong>NCKU AI Summit Program</strong> (2026.02 – Present) — Interdisciplinary research on solar panel materials with the Departments of Photonics and Engineering Science.</li>
-              <li><strong>Machine Learning-Based Metabolite Screening Platform</strong> (2025.12 – 2026.06) — ML-based platform for metabolite screening in cancer research.</li>
-              <li><strong>UAV Semantic Segmentation Competition</strong> — Deep learning model for aerial image segmentation; ranked 4th among 69 teams.</li>
+              <li data-i18n="ncku_1"><strong>NCKU AI Summit Program</strong> (2026.02 – Present) — Interdisciplinary research on solar panel materials with the Departments of Photonics and Engineering Science.</li>
+              <li data-i18n="ncku_2"><strong>Machine Learning-Based Metabolite Screening Platform</strong> (2025.12 – 2026.06) — ML-based platform for metabolite screening in cancer research.</li>
+              <li data-i18n="ncku_3"><strong>UAV Semantic Segmentation Competition</strong> — Deep learning model for aerial image segmentation; ranked 4th among 69 teams.</li>
             </ul>
             <div class="expand-hint" aria-hidden="true">
               <span class="chev">⌄</span>
               <span class="chev">⌄</span>
             </div>
           </div>
-          <span class="stack">2025.09 – Present</span>
+          <span class="stack" data-i18n="present_ncku">2025.09 – Present</span>
         </div>
 
         <div class="exp-item" tabindex="0" onclick="this.classList.toggle('is-open')">
@@ -167,11 +168,11 @@
             <img src="pic/tku.jpg" alt="TKU logo">
           </div>
           <div>
-            <h3>Tamkang University, TKU</h3>
-            <div class="role">B.S., Aerospace Engineering</div>
-            <p class="desc">During my undergraduate studies, I focused on aerospace engineering and took courses in electronics, control systems, and fluid mechanics. These experiences provided me with a solid engineering foundation and strengthened my problem-solving and analytical skills.</p>
+            <h3 data-i18n="tku">Tamkang University, TKU</h3>
+            <div class="role" data-i18n="tku_role">B.S., Aerospace Engineering</div>
+            <p class="desc" data-i18n="tku_desc">During my undergraduate studies, I focused on aerospace engineering and took courses in electronics, control systems, and fluid mechanics. These experiences provided me with a solid engineering foundation and strengthened my problem-solving and analytical skills.</p>
             <ul class="achievements">
-              <li><strong>Solar Power Monitoring System for a Green-Energy UAV</strong>, Project (2020) — Built a power measurement system for a solar-powered UAV with Arduino and C++, measuring MPPT input/output voltage, current, and light intensity to analyze solar conversion efficiency.</li>
+              <li data-i18n="tku_1"><strong>Solar Power Monitoring System for a Green-Energy UAV</strong>, Project (2020) — Built a power measurement system for a solar-powered UAV with Arduino and C++, measuring MPPT input/output voltage, current, and light intensity to analyze solar conversion efficiency.</li>
             </ul>
             <div class="expand-hint" aria-hidden="true">
               <span class="chev">⌄</span>
@@ -187,7 +188,7 @@
     <section id="activities">
       <div class="section-head">
         <span class="tag">04</span>
-        <h2>Activities</h2>
+        <h2 data-i18n="activities">Activities</h2>
       </div>
       <div class="project-list">
 
@@ -197,17 +198,17 @@
           </div>
           <div>
             <h3>TMBA, ECM</h3>
-            <div class="role">Packaging & Testing Team · ASE Technology Equity Research</div>
+            <div class="role" data-i18n="tmba_role">Packaging & Testing Team · ASE Technology Equity Research</div>
             <ul class="achievements">
-              <li>Conducted equity research on ASE Technology, analyzing semiconductor packaging and testing industry trends and competitive dynamics, and evaluating the company's growth drivers and leading position among industry peers.</li>
-              <li>Extended the industry research to identify potential investment opportunities in APT Technology, analyzing its technological advantages, market demand, and growth potential driven by advanced warpage solutions.</li>
+              <li data-i18n="tmba_1">Conducted equity research on ASE Technology, analyzing semiconductor packaging and testing industry trends and competitive dynamics, and evaluating the company's growth drivers and leading position among industry peers.</li>
+              <li data-i18n="tmba_2">Extended the industry research to identify potential investment opportunities in APT Technology, analyzing its technological advantages, market demand, and growth potential driven by advanced warpage solutions.</li>
             </ul>
             <div class="expand-hint" aria-hidden="true">
               <span class="chev">⌄</span>
               <span class="chev">⌄</span>
             </div>
           </div>
-          <span class="stack">2026.07 – Present</span>
+          <span class="stack" data-i18n="present_tmba">2026.07 – Present</span>
         </div>
 
         <div class="exp-item" tabindex="0" onclick="this.classList.toggle('is-open')">
@@ -215,11 +216,11 @@
             <img src="pic/tkumcc.jpg" alt="TKU Mountain Club logo">
           </div>
           <div>
-            <h3>Mountain Climbing Club, TKU</h3>
-            <div class="role">Chief Guide & Records Officer</div>
+            <h3 data-i18n="club">Mountain Climbing Club, TKU</h3>
+            <div class="role" data-i18n="club_role">Chief Guide & Records Officer</div>
             <ul class="achievements">
-              <li>Led four trekking trips, overseeing pre-trip planning, team coordination, and emergency response.</li>
-              <li>Designed and delivered a guide training program in mountaineering skills, preparing junior members to lead trips independently.</li>
+              <li data-i18n="club_1">Led four trekking trips, overseeing pre-trip planning, team coordination, and emergency response.</li>
+              <li data-i18n="club_2">Designed and delivered a guide training program in mountaineering skills, preparing junior members to lead trips independently.</li>
             </ul>
             <div class="expand-hint" aria-hidden="true">
               <span class="chev">⌄</span>
@@ -235,61 +236,61 @@
     <section id="projects">
       <div class="section-head">
         <span class="tag">05</span>
-        <h2>Projects</h2>
+        <h2 data-i18n="projects">Projects</h2>
       </div>
 
-      <div class="project-filters" role="tablist" aria-label="Project category filter">
-        <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-        <button class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems & Embedded</button>
-        <button class="filter-btn" data-filter="ml" role="tab" aria-selected="false">Machine Learning & Software</button>
-        <button class="filter-btn" data-filter="research" role="tab" aria-selected="false">Finance & Equity Research</button>
+      <div class="project-filters" role="tablist" aria-label="Project category filter" data-i18n-label="label_filter">
+        <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter_all">All</button>
+        <button class="filter-btn" data-filter="systems" role="tab" aria-selected="false" data-i18n="filter_systems">Systems & Embedded</button>
+        <button class="filter-btn" data-filter="ml" role="tab" aria-selected="false" data-i18n="filter_ml">Machine Learning & Software</button>
+        <button class="filter-btn" data-filter="research" role="tab" aria-selected="false" data-i18n="filter_research">Finance & Equity Research</button>
       </div>
 
       <div class="project-list">
 
         <div class="project-item has-demo" data-category="systems">
           <div>
-            <h3>kHTTPd — Linux Kernel HTTP Server Performance Improvement</h3>
-            <p class="desc">Analyzed and improved an HTTP server that runs inside the Linux kernel. Replaced the thread-per-connection model with CMWQ, used ftrace to locate the bottleneck, then added an RCU-protected response cache and scatter-gather I/O. In a 500,000-request stress test, total time dropped from 8.2 s to 2.6 s, about 3.1× the original throughput.</p>
+            <h3 data-i18n="khttpd">kHTTPd — Linux Kernel HTTP Server Performance Improvement</h3>
+            <p class="desc" data-i18n="khttpd_desc">Analyzed and improved an HTTP server that runs inside the Linux kernel. Replaced the thread-per-connection model with CMWQ, used ftrace to locate the bottleneck, then added an RCU-protected response cache and scatter-gather I/O. In a 500,000-request stress test, total time dropped from 8.2 s to 2.6 s, about 3.1× the original throughput.</p>
             <div class="project-links">
               <button type="button" class="doc-link"
                     onclick="openPdfModal('files/kHTTPd.pdf')"
                     onmousemove="movePdfPreview(event, 'files/kHTTPd.pdf')"
-                    onmouseleave="hidePdfPreview()">
+                    onmouseleave="hidePdfPreview()" data-i18n="view_report">
                 View Report →
               </button>
             </div>
           </div>
-          <span class="stack">C · Linux Kernel Module</span>
+          <span class="stack" data-i18n="khttpd_stack">C · Linux Kernel Module</span>
           <div class="demo" id="demo-khttpd">
             <div class="demo-head">
-              <h4>500,000 requests, before and after</h4>
+              <h4 data-i18n="race_title">500,000 requests, before and after</h4>
               <button type="button" class="demo-btn is-primary" id="raceRun">Run the race</button>
             </div>
             <div class="lane" id="laneBefore">
-              <div class="lane-label"><span>Original, one thread per connection</span><span class="lane-time">0.00 s</span></div>
+              <div class="lane-label"><span data-i18n="race_before">Original, one thread per connection</span><span class="lane-time">0.00 s</span></div>
               <div class="lane-track"><div class="lane-fill"></div></div>
               <div class="lane-count">0 requests</div>
             </div>
             <div class="lane is-after" id="laneAfter">
-              <div class="lane-label"><span>Improved, CMWQ with cache and scatter-gather I/O</span><span class="lane-time">0.00 s</span></div>
+              <div class="lane-label"><span data-i18n="race_after">Improved, CMWQ with cache and scatter-gather I/O</span><span class="lane-time">0.00 s</span></div>
               <div class="lane-track"><div class="lane-fill"></div></div>
               <div class="lane-count">0 requests</div>
             </div>
             <p class="demo-result" id="raceResult" role="status"></p>
-            <p class="demo-note">Replays my measured htstress results in real time.</p>
+            <p class="demo-note" data-i18n="race_note">Replays my measured htstress results in real time.</p>
           </div>
         </div>
 
         <div class="project-item has-demo" data-category="systems">
           <div>
-            <h3>Smart Anti-Loss Device</h3>
-            <p class="desc">An AirTag-like prototype built on STM32 with a BLE module and an accelerometer. It combines Bluetooth signal strength with motion detection to tell a forgotten item from a stolen one, and sounds a different alarm for each. Independently completed the wiring, interrupt-driven firmware, and Android app.</p>
+            <h3 data-i18n="stm">Smart Anti-Loss Device</h3>
+            <p class="desc" data-i18n="stm_desc">An AirTag-like prototype built on STM32 with a BLE module and an accelerometer. It combines Bluetooth signal strength with motion detection to tell a forgotten item from a stolen one, and sounds a different alarm for each. Independently completed the wiring, interrupt-driven firmware, and Android app.</p>
             <div class="project-links">
               <button type="button" class="doc-link"
                     onclick="openPdfModal('files/STM32_Anti-Loss_Device.pdf')"
                     onmousemove="movePdfPreview(event, 'files/STM32_Anti-Loss_Device.pdf')"
-                    onmouseleave="hidePdfPreview()">
+                    onmouseleave="hidePdfPreview()" data-i18n="view_report">
                 View Report →
               </button>
             </div>
@@ -297,18 +298,18 @@
           <span class="stack">C · STM32 · Kotlin</span>
           <div class="demo" id="demo-stm32" data-mode="NORMAL">
             <div class="demo-head">
-              <h4>Drag the phone or the item</h4>
+              <h4 data-i18n="sim_title">Drag the phone or the item</h4>
               <button type="button" class="demo-btn" id="simSound" aria-pressed="false">Sound off</button>
             </div>
             <div class="sim-field" id="simField">
               <svg aria-hidden="true"><line id="simLine" y1="38" y2="112" x1="0" x2="0"/></svg>
-              <button type="button" class="sim-handle" id="simPhone" role="slider" aria-label="Your phone position" aria-valuemin="0" aria-valuemax="30">
+              <button type="button" class="sim-handle" id="simPhone" role="slider" aria-label="Your phone position" data-i18n-label="label_phone" aria-valuemin="0" aria-valuemax="30">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>
-                <span>You</span>
+                <span data-i18n="sim_you">You</span>
               </button>
-              <button type="button" class="sim-handle is-tag" id="simTag" role="slider" aria-label="Item position" aria-valuemin="0" aria-valuemax="30">
+              <button type="button" class="sim-handle is-tag" id="simTag" role="slider" aria-label="Item position" data-i18n-label="label_item" aria-valuemin="0" aria-valuemax="30">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V6a4 4 0 0 1 8 0v2M5 8h14v12H5z"/></svg>
-                <span>Item</span>
+                <span data-i18n="sim_item">Item</span>
               </button>
             </div>
             <div class="sim-status">
@@ -316,133 +317,133 @@
               <p id="simText">You and your item are together. The buzzer is off.</p>
             </div>
             <dl class="sim-readout">
-              <div><dt>Distance</dt><dd id="simDistance">2.0 m</dd></div>
-              <div><dt>Average RSSI</dt><dd id="simRssi">-58 dBm</dd></div>
-              <div><dt>Item motion</dt><dd id="simMotion">Still</dd></div>
+              <div><dt data-i18n="sim_distance">Distance</dt><dd id="simDistance">2.0 m</dd></div>
+              <div><dt data-i18n="sim_rssi">Average RSSI</dt><dd id="simRssi">-58 dBm</dd></div>
+              <div><dt data-i18n="sim_motion">Item motion</dt><dd id="simMotion">Still</dd></div>
             </dl>
             <div class="demo-actions">
-              <button type="button" class="demo-btn" id="simWalk">Walk away</button>
-              <button type="button" class="demo-btn" id="simSteal">Steal the item</button>
-              <button type="button" class="demo-btn" id="simB1" disabled>Press B1</button>
-              <button type="button" class="demo-btn" id="simReset">Reset</button>
+              <button type="button" class="demo-btn" id="simWalk" data-i18n="sim_walk">Walk away</button>
+              <button type="button" class="demo-btn" id="simSteal" data-i18n="sim_steal">Steal the item</button>
+              <button type="button" class="demo-btn" id="simB1" disabled data-i18n="sim_b1">Press B1</button>
+              <button type="button" class="demo-btn" id="simReset" data-i18n="sim_reset">Reset</button>
             </div>
-            <p class="demo-note">Uses the mode rules and thresholds from my firmware. The signal is simulated and runs at 2× speed.</p>
+            <p class="demo-note" data-i18n="sim_note">Uses the mode rules and thresholds from my firmware. The signal is simulated and runs at 2× speed.</p>
           </div>
         </div>
 
         <div class="project-item has-demo" data-category="systems">
           <div>
-            <h3>futex_lab — Mutex, Condition Variable and PI Mutex</h3>
-            <p class="desc">A practice project that builds synchronization primitives directly on Linux futex and C11 atomics. The mutex spins briefly and only enters the kernel when it has to wait, and the PI mutex uses priority inheritance to avoid priority inversion. Written with a collaborator, following jserv's concurrency course material.</p>
+            <h3 data-i18n="futex">futex_lab — Mutex, Condition Variable and PI Mutex</h3>
+            <p class="desc" data-i18n="futex_desc">A practice project that builds synchronization primitives directly on Linux futex and C11 atomics. The mutex spins briefly and only enters the kernel when it has to wait, and the PI mutex uses priority inheritance to avoid priority inversion. Written with a collaborator, following jserv's concurrency course material.</p>
             <div class="project-links">
-              <a class="doc-link" href="https://github.com/ethanliu137/futex_lab" target="_blank" rel="noopener noreferrer">View Code →</a>
+              <a class="doc-link" href="https://github.com/ethanliu137/futex_lab" target="_blank" rel="noopener noreferrer" data-i18n="view_code">View Code →</a>
             </div>
           </div>
           <span class="stack">C · Linux futex · C11 atomics</span>
           <div class="demo" id="demo-futex">
             <div class="demo-head">
-              <h4>Three threads, one CPU, one lock</h4>
-              <div class="demo-actions" role="group" aria-label="Lock type">
-                <button type="button" class="demo-btn" data-lock="plain" aria-pressed="true">Regular mutex</button>
-                <button type="button" class="demo-btn" data-lock="pi" aria-pressed="false">PI mutex</button>
+              <h4 data-i18n="fx_title">Three threads, one CPU, one lock</h4>
+              <div class="demo-actions" role="group" aria-label="Lock type" data-i18n-label="label_lock">
+                <button type="button" class="demo-btn" data-lock="plain" aria-pressed="true" data-i18n="fx_plain">Regular mutex</button>
+                <button type="button" class="demo-btn" data-lock="pi" aria-pressed="false" data-i18n="fx_pi">PI mutex</button>
               </div>
             </div>
             <div class="fx-chart" id="fxChart">
-              <div class="fx-row"><span>High</span><div class="fx-track" data-thread="high"></div></div>
-              <div class="fx-row"><span>Medium</span><div class="fx-track" data-thread="medium"></div></div>
-              <div class="fx-row"><span>Low</span><div class="fx-track" data-thread="low"></div></div>
+              <div class="fx-row"><span data-i18n="fx_high">High</span><div class="fx-track" data-thread="high"></div></div>
+              <div class="fx-row"><span data-i18n="fx_medium">Medium</span><div class="fx-track" data-thread="medium"></div></div>
+              <div class="fx-row"><span data-i18n="fx_low">Low</span><div class="fx-track" data-thread="low"></div></div>
               <div class="fx-row fx-scrub">
-                <label for="fxTime">Time</label>
+                <label for="fxTime" data-i18n="fx_time">Time</label>
                 <input type="range" id="fxTime" min="0" max="100" step="1" value="0">
               </div>
             </div>
             <ul class="fx-legend">
-              <li class="is-run">Running</li>
-              <li class="is-hold">Running with the lock</li>
-              <li class="is-ready">Ready, no CPU</li>
-              <li class="is-wait">Waiting for the lock</li>
+              <li class="is-run" data-i18n="fx_run">Running</li>
+              <li class="is-hold" data-i18n="fx_hold">Running with the lock</li>
+              <li class="is-ready" data-i18n="fx_ready">Ready, no CPU</li>
+              <li class="is-wait" data-i18n="fx_wait">Waiting for the lock</li>
             </ul>
             <p class="fx-text" id="fxText"></p>
             <div class="demo-actions">
               <button type="button" class="demo-btn is-primary" id="fxPlay">Play</button>
             </div>
-            <p class="demo-note">A simplified view of my test_pi.c. The order of events is real, the durations are not to scale.</p>
+            <p class="demo-note" data-i18n="fx_note">A simplified view of my test_pi.c. The order of events is real, the durations are not to scale.</p>
           </div>
         </div>
 
         <div class="project-item" data-category="ml">
           <div>
-            <h3>DEM Screener — ML-Based Metabolite Screening Platform</h3>
-            <p class="desc">A web-based platform that applies machine learning (AUC, Feature Importance, Fold Change, and statistical significance testing) to screen large pools of unvalidated metabolite data, prioritizing candidate metabolites potentially associated with cancer and narrowing down the scope for downstream experimental validation. It saves researchers weeks of screening time and reduces the cost of validating candidates one by one.</p>
+            <h3 data-i18n="dem">DEM Screener — ML-Based Metabolite Screening Platform</h3>
+            <p class="desc" data-i18n="dem_desc">A web-based platform that applies machine learning (AUC, Feature Importance, Fold Change, and statistical significance testing) to screen large pools of unvalidated metabolite data, prioritizing candidate metabolites potentially associated with cancer and narrowing down the scope for downstream experimental validation. It saves researchers weeks of screening time and reduces the cost of validating candidates one by one.</p>
             <div class="project-links">
-              <a class="live-link" href="https://cosbi10.ee.ncku.edu.tw/DEM_screener/" target="_blank" rel="noopener noreferrer">
+              <a class="live-link" href="https://cosbi10.ee.ncku.edu.tw/DEM_screener/" target="_blank" rel="noopener noreferrer" data-i18n="open_site">
                 <span class="live-dot"></span> Open Website ↗
               </a>
               <button type="button" class="doc-link"
                     onclick="openPdfModal('files/DEM_Instructions.pdf')"
                     onmousemove="movePdfPreview(event, 'files/DEM_Instructions.pdf')"
-                    onmouseleave="hidePdfPreview()">
+                    onmouseleave="hidePdfPreview()" data-i18n="view_report">
                 View Report →
               </button>
             </div>
           </div>
-          <span class="stack">Python · scikit-learn · Django</span>
+          <span class="stack" data-i18n="dem_stack">Python · scikit-learn · Django</span>
         </div>
 
         <div class="project-item" data-category="ml">
           <div>
-            <h3>UAV Semantic Segmentation Competition</h3>
-            <p class="desc">Developed a deep learning semantic segmentation model to classify objects in UAV aerial images, including trees, roads, buildings, and vehicles; ranked 4th on the private leaderboard among 69 teams.</p>
+            <h3 data-i18n="uav">UAV Semantic Segmentation Competition</h3>
+            <p class="desc" data-i18n="uav_desc">Developed a deep learning semantic segmentation model to classify objects in UAV aerial images, including trees, roads, buildings, and vehicles; ranked 4th on the private leaderboard among 69 teams.</p>
             <div class="project-links">
               <button type="button" class="doc-link"
                     onclick="openPdfModal('files/UAV%20Segmentation%20report.pdf')"
                     onmousemove="movePdfPreview(event, 'files/UAV%20Segmentation%20report.pdf')"
-                    onmouseleave="hidePdfPreview()">
+                    onmouseleave="hidePdfPreview()" data-i18n="view_report">
                 View Report →
               </button>
             </div>
           </div>
-          <span class="stack">Python · Deep Learning</span>
+          <span class="stack" data-i18n="uav_stack">Python · Deep Learning</span>
         </div>
 
         <div class="project-item" data-category="ml">
           <div>
-            <h3>NCKU AI Summit Program</h3>
-            <p class="desc">An interdisciplinary project with the Departments of Photonics and Engineering Science on solar panel materials such as perovskite and crystalline silicon. We aim to predict how materials with different molecular structures perform under specific environmental conditions, including sunlight, humidity, visibility, and temperature.</p>
+            <h3 data-i18n="summit">NCKU AI Summit Program</h3>
+            <p class="desc" data-i18n="summit_desc">An interdisciplinary project with the Departments of Photonics and Engineering Science on solar panel materials such as perovskite and crystalline silicon. We aim to predict how materials with different molecular structures perform under specific environmental conditions, including sunlight, humidity, visibility, and temperature.</p>
           </div>
-          <span class="stack">Python · scikit-learn · Ongoing</span>
+          <span class="stack" data-i18n="summit_stack">Python · scikit-learn · Ongoing</span>
         </div>
         
         <div class="project-item" data-category="research">
           <div>
-            <h3>ASE Technology ( 3711.TW ) - Equity Research Report</h3>
-            <p class="desc">This is an equity research report on ASE Technology, covering the semiconductor packaging & testing industry, the company's competitive advantages, and its growth drivers.</p>
+            <h3 data-i18n="ase">ASE Technology ( 3711.TW ) - Equity Research Report</h3>
+            <p class="desc" data-i18n="ase_desc">This is an equity research report on ASE Technology, covering the semiconductor packaging & testing industry, the company's competitive advantages, and its growth drivers.</p>
             <div class="project-links">
               <button type="button" class="doc-link"
                     onclick="openPdfModal('files/3711.pdf')"
                     onmousemove="movePdfPreview(event, 'files/3711.pdf')"
-                    onmouseleave="hidePdfPreview()">
+                    onmouseleave="hidePdfPreview()" data-i18n="view_report">
                 View Report →
               </button>
             </div>
           </div>
-          <span class="stack">Equity Research</span>
+          <span class="stack" data-i18n="tag_equity">Equity Research</span>
         </div>
 
         <div class="project-item" data-category="research">
           <div>
-            <h3>APT ( 7734.TWO ) - Equity Research Report</h3>
-            <p class="desc">This is an equity research report on APT, covering an industry overview, the company's competitive advantages, and its growth drivers.</p>
+            <h3 data-i18n="apt">APT ( 7734.TWO ) - Equity Research Report</h3>
+            <p class="desc" data-i18n="apt_desc">This is an equity research report on APT, covering an industry overview, the company's competitive advantages, and its growth drivers.</p>
             <div class="project-links">
               <button type="button" class="doc-link"
                     onclick="openPdfModal('files/7734.pdf')"
                     onmousemove="movePdfPreview(event, 'files/7734.pdf')"
-                    onmouseleave="hidePdfPreview()">
+                    onmouseleave="hidePdfPreview()" data-i18n="view_report">
                 View Report →
               </button>
             </div>
           </div>
-          <span class="stack">Equity Research</span>
+          <span class="stack" data-i18n="tag_equity">Equity Research</span>
         </div>
 
       </div>
@@ -451,7 +452,7 @@
     <section id="contact">
       <div class="section-head">
         <span class="tag">06</span>
-        <h2>Contact</h2>
+        <h2 data-i18n="contact">Contact</h2>
       </div>
       <div class="contact-links">
         <a href="mailto:sodonut137@gmail.com" class="contact-link" aria-label="Email">
@@ -604,6 +605,7 @@
   })();
 </script>
 
+<script src="lang.js"></script>
 <script src="interactive.js"></script>
 </body>
 </html>

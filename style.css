@@ -34,10 +34,10 @@
   --safe: #266A43;
   --warn: #7A520A;
   --danger: #A63024;
-  --font-display: 'Space Grotesk', sans-serif;
+  --font-display: 'Space Grotesk', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
   --font-serif: 'Playfair Display', serif;
-  --font-body: 'eng_font', 'Inter', sans-serif;
-  --font-mono: 'Space Grotesk', monospace;
+  --font-body: 'eng_font', 'Inter', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+  --font-mono: 'Space Grotesk', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', monospace;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -173,7 +173,36 @@ nav.topnav {
   cursor: pointer;
 }
 
-@media (max-width: 760px) {
+/* ---------- Language ---------- */
+.lang-toggle {
+  order: 3;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.lang-toggle:hover { border-color: var(--ink); }
+
+html[lang="zh-Hant"] .section-head h2 {
+  font-family: 'Songti TC', 'Noto Serif TC', 'PMingLiU', serif;
+  font-style: normal;
+}
+
+@media (max-width: 840px) {
+  .lang-toggle {
+    order: 0;
+    margin-left: auto;
+    margin-right: 10px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
   .topnav .wrap {
     padding: 10px 32px;
     flex-wrap: wrap;
@@ -731,6 +760,7 @@ button.doc-link {
 }
 
 .sim-handle span {
+  white-space: nowrap;
   position: absolute;
   left: 54px;
   top: 14px;
