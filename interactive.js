@@ -80,6 +80,102 @@
     });
   })();
 
+  /* ---------- futex_lab: priority inversion, with and without inheritance ---------- */
+  (function () {
+    var root = $('demo-futex'), slider = $('fxTime'), play = $('fxPlay'), frame = null, lock = 'plain';
+    var PLAY_MS = 7000;
+
+    // [from, to, state] on a 0-100 timeline
+    var runs = {
+      plain: {
+        low: [[0, 10, 'run'], [10, 20, 'hold'], [20, 76, 'ready'], [76, 88, 'hold']],
+        medium: [[20, 26, 'ready'], [26, 76, 'run']],
+        high: [[20, 26, 'run'], [26, 88, 'wait'], [88, 100, 'hold']],
+        steps: [
+          [0, 'The low priority thread starts and takes the lock.'],
+          [20, 'The medium and high threads arrive. High runs first and tries to take the lock.'],
+          [26, 'High goes to sleep, waiting for the lock. Medium does not need the lock, so it takes the CPU.'],
+          [40, 'Low cannot run, so it cannot release the lock. High is stuck behind medium. This is priority inversion.'],
+          [76, 'The test ends and medium stops. Low can finally finish and release the lock.'],
+          [88, 'High gets the lock, but only after the test is over. Test failed.']
+        ]
+      },
+      pi: {
+        low: [[0, 10, 'run'], [10, 20, 'hold'], [20, 26, 'ready'], [26, 38, 'hold']],
+        medium: [[20, 50, 'ready'], [50, 100, 'run']],
+        high: [[20, 26, 'run'], [26, 38, 'wait'], [38, 50, 'hold']],
+        steps: [
+          [0, 'The low priority thread starts and takes the lock.'],
+          [20, 'The medium and high threads arrive. High runs first and tries to take the lock.'],
+          [26, 'High calls FUTEX_LOCK_PI. The kernel lends its priority to low, so low runs ahead of medium.'],
+          [38, 'Low releases the lock and drops back to its own priority. High gets the lock right away.'],
+          [50, 'High is done, and medium runs last. Test passed.']
+        ]
+      }
+    };
+
+    function draw() {
+      var now = Number(slider.value), run = runs[lock], current = run.steps[0][1];
+      root.querySelectorAll('.fx-track').forEach(function (track) {
+        track.style.clipPath = 'inset(0 ' + (100 - now) + '% 0 0)';
+      });
+      run.steps.forEach(function (s) { if (now >= s[0]) current = s[1]; });
+      if ($('fxText').textContent !== current) $('fxText').textContent = current;
+      slider.setAttribute('aria-valuetext', current);
+    }
+
+    function build() {
+      root.querySelectorAll('.fx-track').forEach(function (track) {
+        track.textContent = '';
+        runs[lock][track.getAttribute('data-thread')].forEach(function (s) {
+          var bar = document.createElement('div');
+          bar.className = 'fx-bar is-' + s[2];
+          bar.style.left = s[0] + '%';
+          bar.style.width = (s[1] - s[0]) + '%';
+          track.appendChild(bar);
+        });
+      });
+      root.querySelectorAll('[data-lock]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-lock') === lock));
+      });
+    }
+
+    function stop() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = null;
+      play.textContent = Number(slider.value) >= 100 ? 'Play again' : 'Play';
+    }
+
+    function start() {
+      if (Number(slider.value) >= 100) slider.value = 0;
+      if (reduceMotion) { slider.value = 100; draw(); stop(); return; }
+      var from = Number(slider.value), begin = performance.now();
+      play.textContent = 'Pause';
+      frame = requestAnimationFrame(function tick(now) {
+        slider.value = Math.min(100, from + Math.max(0, now - begin) / PLAY_MS * 100);
+        draw();
+        if (Number(slider.value) >= 100) stop();
+        else frame = requestAnimationFrame(tick);
+      });
+    }
+
+    play.addEventListener('click', function () { if (frame) stop(); else start(); });
+    slider.addEventListener('input', function () { stop(); draw(); });
+    root.querySelectorAll('[data-lock]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        stop();
+        lock = b.getAttribute('data-lock');
+        slider.value = 0;
+        build();
+        draw();
+        start();
+      });
+    });
+
+    build();
+    draw();
+  })();
+
   /* ---------- Anti-loss device: same rules as the firmware, simulated signal ----------
      One tick is one second on the device; the demo runs at 2x speed.              */
   (function () {

@@ -330,6 +330,46 @@
           </div>
         </div>
 
+        <div class="project-item has-demo" data-category="systems">
+          <div>
+            <h3>futex_lab — Mutex, Condition Variable and PI Mutex</h3>
+            <p class="desc">A practice project that builds synchronization primitives directly on Linux futex and C11 atomics. The mutex spins briefly and only enters the kernel when it has to wait, and the PI mutex uses priority inheritance to avoid priority inversion. Written with a collaborator, following jserv's concurrency course material.</p>
+            <div class="project-links">
+              <a class="doc-link" href="https://github.com/ethanliu137/futex_lab" target="_blank" rel="noopener noreferrer">View Code →</a>
+            </div>
+          </div>
+          <span class="stack">C · Linux futex · C11 atomics</span>
+          <div class="demo" id="demo-futex">
+            <div class="demo-head">
+              <h4>Three threads, one CPU, one lock</h4>
+              <div class="demo-actions" role="group" aria-label="Lock type">
+                <button type="button" class="demo-btn" data-lock="plain" aria-pressed="true">Regular mutex</button>
+                <button type="button" class="demo-btn" data-lock="pi" aria-pressed="false">PI mutex</button>
+              </div>
+            </div>
+            <div class="fx-chart" id="fxChart">
+              <div class="fx-row"><span>High</span><div class="fx-track" data-thread="high"></div></div>
+              <div class="fx-row"><span>Medium</span><div class="fx-track" data-thread="medium"></div></div>
+              <div class="fx-row"><span>Low</span><div class="fx-track" data-thread="low"></div></div>
+              <div class="fx-row fx-scrub">
+                <label for="fxTime">Time</label>
+                <input type="range" id="fxTime" min="0" max="100" step="1" value="0">
+              </div>
+            </div>
+            <ul class="fx-legend">
+              <li class="is-run">Running</li>
+              <li class="is-hold">Running with the lock</li>
+              <li class="is-ready">Ready, no CPU</li>
+              <li class="is-wait">Waiting for the lock</li>
+            </ul>
+            <p class="fx-text" id="fxText"></p>
+            <div class="demo-actions">
+              <button type="button" class="demo-btn is-primary" id="fxPlay">Play</button>
+            </div>
+            <p class="demo-note">A simplified view of my test_pi.c. The order of events is real, the durations are not to scale.</p>
+          </div>
+        </div>
+
         <div class="project-item" data-category="ml">
           <div>
             <h3>DEM Screener — ML-Based Metabolite Screening Platform</h3>
