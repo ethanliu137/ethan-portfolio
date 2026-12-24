@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Liu, Yu-shan — Portfolio</title>
-<link rel="icon" type="image/png" href="pic/icon.png">
+<link rel="icon" type="image/png" href="pic/icon_small.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +14,8 @@
 <nav class="topnav">
   <div class="wrap">
     <div class="mark">YU-SHAN</div>
-    <ul>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu">Menu</button>
+    <ul id="navMenu">
       <li><a href="#about">About Me</a></li>
       <li><a href="#experience">Work Experience</a></li>
       <li><a href="#education">Education</a></li>
@@ -31,11 +32,31 @@
     <section class="hero" id="top">
       <div class="hero-top">
         <div class="hero-photo">
-          <img src="pic/profile_pic.jpg" alt="Liu, Yu-shan headshot">
+          <img src="pic/profile_pic.webp" width="600" height="750" alt="Liu, Yu-shan headshot">
         </div>
         <div>
           <div class="eyebrow">NCKU · Graduate Student</div>
           <h1>Liu, <span class="accent">Yu-shan</span></h1>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="term-out" id="termOut" role="log" aria-label="Terminal output" tabindex="0">
+          <div class="is-cmd">$ sudo insmod yushan.ko</div>
+          <div>[    0.000000] yushan: M.S. student, Electrical Engineering, NCKU</div>
+          <div>[    0.000412] yushan: former diffusion equipment engineer, Macronix</div>
+          <div>[    0.000967] yushan: works in C, C++ and Python, from kernel to ML</div>
+          <div>[    0.001204] yushan: module loaded, type help to look around</div>
+        </div>
+        <form class="term-form" id="termForm">
+          <label for="termInput">$</label>
+          <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="help">
+        </form>
+        <div class="term-chips">
+          <button type="button" data-cmd="help">help</button>
+          <button type="button" data-cmd="projects">projects</button>
+          <button type="button" data-cmd="khttpd">khttpd</button>
+          <button type="button" data-cmd="stm32">stm32</button>
         </div>
       </div>
 
@@ -246,36 +267,87 @@
 
       <div class="project-list">
 
-        <div class="project-item" data-category="systems">
+        <div class="project-item has-demo" data-category="systems">
           <div>
             <h3>kHTTPd — Linux Kernel HTTP Server Performance Improvement</h3>
             <p class="desc">Analyzed and improved an HTTP server that runs inside the Linux kernel. Replaced the thread-per-connection model with CMWQ, used ftrace to locate the bottleneck, then added an RCU-protected response cache and scatter-gather I/O. In a 500,000-request stress test, total time dropped from 8.2 s to 2.6 s, about 3.1× the original throughput.</p>
             <div class="project-links">
-              <span class="doc-link"
+              <button type="button" class="doc-link"
                     onclick="openPdfModal('files/kHTTPd.pdf')"
                     onmousemove="movePdfPreview(event, 'files/kHTTPd.pdf')"
                     onmouseleave="hidePdfPreview()">
                 View Report →
-              </span>
+              </button>
             </div>
           </div>
           <span class="stack">C · Linux Kernel Module</span>
+          <div class="demo" id="demo-khttpd">
+            <div class="demo-head">
+              <h4>500,000 requests, before and after</h4>
+              <button type="button" class="demo-btn is-primary" id="raceRun">Run the race</button>
+            </div>
+            <div class="lane" id="laneBefore">
+              <div class="lane-label"><span>Original, one thread per connection</span><span class="lane-time">0.00 s</span></div>
+              <div class="lane-track"><div class="lane-fill"></div></div>
+              <div class="lane-count">0 requests</div>
+            </div>
+            <div class="lane is-after" id="laneAfter">
+              <div class="lane-label"><span>Improved, CMWQ with cache and scatter-gather I/O</span><span class="lane-time">0.00 s</span></div>
+              <div class="lane-track"><div class="lane-fill"></div></div>
+              <div class="lane-count">0 requests</div>
+            </div>
+            <p class="demo-result" id="raceResult" role="status"></p>
+            <p class="demo-note">Replays my measured htstress results in real time.</p>
+          </div>
         </div>
 
-        <div class="project-item" data-category="systems">
+        <div class="project-item has-demo" data-category="systems">
           <div>
             <h3>Smart Anti-Loss Device</h3>
             <p class="desc">An AirTag-like prototype built on STM32 with a BLE module and an accelerometer. It combines Bluetooth signal strength with motion detection to tell a forgotten item from a stolen one, and sounds a different alarm for each. Independently completed the wiring, interrupt-driven firmware, and Android app.</p>
             <div class="project-links">
-              <span class="doc-link"
+              <button type="button" class="doc-link"
                     onclick="openPdfModal('files/STM32_Anti-Loss_Device.pdf')"
                     onmousemove="movePdfPreview(event, 'files/STM32_Anti-Loss_Device.pdf')"
                     onmouseleave="hidePdfPreview()">
                 View Report →
-              </span>
+              </button>
             </div>
           </div>
           <span class="stack">C · STM32 · Kotlin</span>
+          <div class="demo" id="demo-stm32" data-mode="NORMAL">
+            <div class="demo-head">
+              <h4>Drag the phone or the item</h4>
+              <button type="button" class="demo-btn" id="simSound" aria-pressed="false">Sound off</button>
+            </div>
+            <div class="sim-field" id="simField">
+              <svg aria-hidden="true"><line id="simLine" y1="38" y2="112" x1="0" x2="0"/></svg>
+              <button type="button" class="sim-handle" id="simPhone" role="slider" aria-label="Your phone position" aria-valuemin="0" aria-valuemax="30">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>
+                <span>You</span>
+              </button>
+              <button type="button" class="sim-handle is-tag" id="simTag" role="slider" aria-label="Item position" aria-valuemin="0" aria-valuemax="30">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V6a4 4 0 0 1 8 0v2M5 8h14v12H5z"/></svg>
+                <span>Item</span>
+              </button>
+            </div>
+            <div class="sim-status">
+              <div class="sim-mode" id="simMode" role="status">NORMAL</div>
+              <p id="simText">You and your item are together. The buzzer is off.</p>
+            </div>
+            <dl class="sim-readout">
+              <div><dt>Distance</dt><dd id="simDistance">2.0 m</dd></div>
+              <div><dt>Average RSSI</dt><dd id="simRssi">-58 dBm</dd></div>
+              <div><dt>Item motion</dt><dd id="simMotion">Still</dd></div>
+            </dl>
+            <div class="demo-actions">
+              <button type="button" class="demo-btn" id="simWalk">Walk away</button>
+              <button type="button" class="demo-btn" id="simSteal">Steal the item</button>
+              <button type="button" class="demo-btn" id="simB1" disabled>Press B1</button>
+              <button type="button" class="demo-btn" id="simReset">Reset</button>
+            </div>
+            <p class="demo-note">Uses the mode rules and thresholds from my firmware. The signal is simulated and runs at 2× speed.</p>
+          </div>
         </div>
 
         <div class="project-item" data-category="ml">
@@ -286,12 +358,12 @@
               <a class="live-link" href="https://cosbi10.ee.ncku.edu.tw/DEM_screener/" target="_blank" rel="noopener noreferrer">
                 <span class="live-dot"></span> Open Website ↗
               </a>
-              <span class="doc-link"
+              <button type="button" class="doc-link"
                     onclick="openPdfModal('files/DEM_Instructions.pdf')"
                     onmousemove="movePdfPreview(event, 'files/DEM_Instructions.pdf')"
                     onmouseleave="hidePdfPreview()">
                 View Report →
-              </span>
+              </button>
             </div>
           </div>
           <span class="stack">Python · scikit-learn · Django</span>
@@ -302,12 +374,12 @@
             <h3>UAV Semantic Segmentation Competition</h3>
             <p class="desc">Developed a deep learning semantic segmentation model to classify objects in UAV aerial images, including trees, roads, buildings, and vehicles; ranked 4th on the private leaderboard among 69 teams.</p>
             <div class="project-links">
-              <span class="doc-link"
+              <button type="button" class="doc-link"
                     onclick="openPdfModal('files/UAV%20Segmentation%20report.pdf')"
                     onmousemove="movePdfPreview(event, 'files/UAV%20Segmentation%20report.pdf')"
                     onmouseleave="hidePdfPreview()">
                 View Report →
-              </span>
+              </button>
             </div>
           </div>
           <span class="stack">Python · Deep Learning</span>
@@ -326,12 +398,12 @@
             <h3>ASE Technology ( 3711.TW ) - Equity Research Report</h3>
             <p class="desc">This is an equity research report on ASE Technology, covering the semiconductor packaging & testing industry, the company's competitive advantages, and its growth drivers.</p>
             <div class="project-links">
-              <span class="doc-link"
+              <button type="button" class="doc-link"
                     onclick="openPdfModal('files/3711.pdf')"
                     onmousemove="movePdfPreview(event, 'files/3711.pdf')"
                     onmouseleave="hidePdfPreview()">
                 View Report →
-              </span>
+              </button>
             </div>
           </div>
           <span class="stack">Equity Research</span>
@@ -342,27 +414,16 @@
             <h3>APT ( 7734.TWO ) - Equity Research Report</h3>
             <p class="desc">This is an equity research report on APT, covering an industry overview, the company's competitive advantages, and its growth drivers.</p>
             <div class="project-links">
-              <span class="doc-link"
+              <button type="button" class="doc-link"
                     onclick="openPdfModal('files/7734.pdf')"
                     onmousemove="movePdfPreview(event, 'files/7734.pdf')"
                     onmouseleave="hidePdfPreview()">
                 View Report →
-              </span>
+              </button>
             </div>
           </div>
           <span class="stack">Equity Research</span>
         </div>
-
-        <a class="project-item" data-category="research" href="https://dashboard-production-6e31.up.railway.app/dashboard/" target="_blank" rel="noopener noreferrer">
-          <div>
-            <h3>Volatility Dashboard</h3>
-            <p class="desc">This is a volatility dashboard for the TAIEX Index and Taiwan Index Futures, designed to assess overall market volatility and support strategy evaluation. More market data and indicators will be continuously incorporated to provide broader insights into market dynamics and enhance strategy analysis.</p>
-            <span class="live-link">
-              <span class="live-dot"></span> Click to open ↗
-            </span>
-          </div>
-          <span class="stack">Python · Django</span>
-        </a>
 
       </div>
     </section>
@@ -523,5 +584,6 @@
   })();
 </script>
 
+<script src="interactive.js"></script>
 </body>
 </html>
