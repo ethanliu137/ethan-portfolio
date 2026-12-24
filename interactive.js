@@ -61,7 +61,7 @@
       frame = null;
       button.disabled = false;
       button.textContent = 'Run again';
-      result.textContent = '61,013 → 190,077 requests per second. About 3.1× the throughput.';
+      result.textContent = 'From 61,013 to 190,077 requests per second, about 3.1 times the throughput.';
     }
     button.addEventListener('click', function () {
       if (frame) return;
@@ -102,7 +102,7 @@
 
     function reset() {
       glide = null;
-      pos = { phone: 5, tag: 3 };
+      pos = { phone: 3, tag: 5 };
       samples = [-58, -58, -58, -58, -58];
       mode = 'NORMAL'; tick = 0; lastMove = -99; moveStart = -99; baseline = -58; connected = true;
       place(); render();
@@ -207,7 +207,7 @@
         if (p < 1) requestAnimationFrame(step); else glide = null;
       });
     }
-    $('simWalk').addEventListener('click', function () { glideTo('phone', 21); });
+    $('simWalk').addEventListener('click', function () { glideTo('phone', 23); });
     $('simSteal').addEventListener('click', function () { glideTo('tag', 26); });
     $('simReset').addEventListener('click', reset);
     $('simB1').addEventListener('click', function () {
